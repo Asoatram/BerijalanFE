@@ -1,12 +1,13 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const adminIconUrl = "https://www.figma.com/api/mcp/asset/967d585e-e237-40ce-af57-a054d3f8d665";
 const helpIconUrl = "https://www.figma.com/api/mcp/asset/2110a52b-5423-44af-b3f3-7b0a30a38698";
 
 export function AppHeader() {
   const pathname = usePathname();
+  const router = useRouter();
 
   if (pathname.startsWith("/admin/")) {
     return null;
@@ -23,6 +24,7 @@ export function AppHeader() {
           <button
             aria-label="Admin"
             className="flex items-center gap-2 rounded-[4px] px-2 py-1 transition-colors hover:bg-[rgba(6,78,59,0.08)]"
+            onClick={() => router.push("/admin/dashboard")}
             type="button"
           >
             <img alt="Admin" className="h-[15.833px] w-[15.833px]" src={adminIconUrl} />
